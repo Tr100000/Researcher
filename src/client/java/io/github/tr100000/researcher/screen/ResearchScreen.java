@@ -13,7 +13,6 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 
 public class ResearchScreen extends Screen {
@@ -129,18 +128,18 @@ public class ResearchScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(final GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(final GuiGraphicsExtractor graphics) {
         extractBlurredBackground(graphics);
         extractMenuBackground(graphics);
         if (selected != null) {
-            super.extractRenderState(graphics, mouseX, mouseY, delta);
+            super.extractRenderState(graphics);
 
             if (allowResize()) {
-                if (isDraggingHorizontal || isWithinRange(mouseY, getInfoViewHeight() - 1, 1) && mouseX < getSidebarWidth()) {
+                if (isDraggingHorizontal || isWithinRange(graphics.mouseY(), getInfoViewHeight() - 1, 1) && graphics.mouseX() < getSidebarWidth()) {
                     graphics.requestCursor(CursorTypes.RESIZE_NS);
                     graphics.horizontalLine(0, getSidebarWidth() - 2, getInfoViewHeight() - 1, ResearcherConfigs.client.highlightColor.toInt());
                 }
-                else if (isDraggingVertical || isWithinRange(mouseX, getSidebarWidth() - 1, 1)) {
+                else if (isDraggingVertical || isWithinRange(graphics.mouseX(), getSidebarWidth() - 1, 1)) {
                     graphics.requestCursor(CursorTypes.RESIZE_EW);
                     graphics.verticalLine(getSidebarWidth() - 1, 0, height, ResearcherConfigs.client.highlightColor.toInt());
                 }
@@ -152,13 +151,13 @@ public class ResearchScreen extends Screen {
     public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
         if (allowResize()) {
             if ((isDraggingHorizontal && !isDraggingVertical) || (isWithinRange((int) event.y(), getInfoViewHeight() - 1, 1) && event.x() < getSidebarWidth())) {
-                infoViewHeight = Mth.clamp((int) event.y() + 1, 50, height - 50);
+                infoViewHeight = Math.clamp((int) event.y() + 1, 50, height - 50);
                 resizeChildren();
                 isDraggingHorizontal = true;
                 return true;
             }
             if ((isDraggingVertical && !isDraggingHorizontal) || isWithinRange((int) event.x(), getSidebarWidth() - 1, 1)) {
-                sidebarWidth = Mth.clamp((int) event.x() + 1, 50, width - 50);
+                sidebarWidth = Math.clamp((int) event.x() + 1, 50, width - 50);
                 resizeChildren();
                 isDraggingVertical = true;
                 return true;
@@ -237,7 +236,7 @@ public class ResearchScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(final GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {}
+    public void extractBackground(final GuiGraphicsExtractor graphics) {}
 
     @Override
     public boolean isPauseScreen() {

@@ -53,7 +53,7 @@ public class JeiDelegate implements RecipeViewerDelegate {
     public boolean showAllRecipes() {
         if (runtime == null) return false;
 
-        RecipesGui recipesGui = (RecipesGui)runtime.getRecipesGui();
+        RecipesGui recipesGui = (RecipesGui)runtime.getGuiRuntime().getRecipesGui();
         return ((RecipesGuiAccessor)recipesGui).getLogic().showAllRecipes();
     }
 
@@ -70,13 +70,13 @@ public class JeiDelegate implements RecipeViewerDelegate {
         assert runtime != null;
         IRecipeCategory<RecipeHolder<T>> holderRecipeCategory = (IRecipeCategory<@NotNull RecipeHolder<T>>)CATEGORY_MAP.get(recipeHolder);
         if (holderRecipeCategory != null) {
-            runtime.getRecipesGui().showRecipes(holderRecipeCategory, List.of(recipeHolder), List.of());
+            runtime.getGuiRuntime().getRecipesGui().showRecipes(holderRecipeCategory, List.of(recipeHolder), List.of());
             return true;
         }
 
         IRecipeCategory<T> recipeCategory = (IRecipeCategory<T>)CATEGORY_MAP.get(recipeHolder.value());
         if (recipeCategory != null) {
-            runtime.getRecipesGui().showRecipes(recipeCategory, List.of(recipeHolder.value()), List.of());
+            runtime.getGuiRuntime().getRecipesGui().showRecipes(recipeCategory, List.of(recipeHolder.value()), List.of());
             return true;
         }
 
@@ -100,7 +100,7 @@ public class JeiDelegate implements RecipeViewerDelegate {
         Optional<ITypedIngredient<ItemStack>> typedIngredient = runtime.getIngredientManager().createTypedIngredient(stack, true);
         if (typedIngredient.isPresent()) {
             List<IFocus<?>> focuses = focusUtil.createFocuses(typedIngredient.get(), roles);
-            runtime.getRecipesGui().show(focuses);
+            runtime.getGuiRuntime().getRecipesGui().show(focuses);
             return true;
         }
         return false;

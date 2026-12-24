@@ -23,6 +23,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvent;
@@ -30,6 +31,7 @@ import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.minecraft.world.item.crafting.TransmuteRecipe;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import static io.github.tr100000.researcher.Researcher.LOGGER;
 
@@ -38,7 +40,8 @@ public class ResearcherClient implements ClientModInitializer {
     public static final KeyMapping.Category KEY_CATEGORY = KeyMapping.Category.register(ModUtils.id("main"));
     public static final KeyMapping OPEN_RESEARCH_SCREEN_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping(ModUtils.id("open_research_screen").toLanguageKey("key"), InputConstants.KEY_R, KEY_CATEGORY));
 
-    public static final SoundEvent RESEARCH_FINISHED_SOUND = SoundEvent.createVariableRangeEvent(ModUtils.id("ui.toast.research_finished"));
+    @Nullable
+    public static Holder<SoundEvent> RESEARCH_FINISHED_SOUND;
 
     public static RecipeViewerDelegate recipeViewerDelegate = RecipeViewerDelegate.NONE;
 
@@ -46,7 +49,7 @@ public class ResearcherClient implements ClientModInitializer {
     public void onInitializeClient() {
         ResearcherTriggerHandlers.register();
 
-        Registry.register(BuiltInRegistries.SOUND_EVENT, ModUtils.id("ui.toast.research_finished"), RESEARCH_FINISHED_SOUND);
+        RESEARCH_FINISHED_SOUND = Registry.registerForHolder(BuiltInRegistries.SOUND_EVENT, ModUtils.id("ui.toast.research_finished"), SoundEvent.createVariableRangeEvent(ModUtils.id("ui.toast.research_finished")));
 
         ResearcherClientNetworking.registerClientRecievers();
 

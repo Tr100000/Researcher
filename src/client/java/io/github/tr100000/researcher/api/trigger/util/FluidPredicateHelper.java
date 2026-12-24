@@ -71,7 +71,7 @@ public final class FluidPredicateHelper {
     @Contract(value = "_ -> new", pure = true)
     public static TriggerDisplayElement element(Fluid fluid) {
         return new GroupedElement(
-                new ItemElement(fluid.getBucket(), false),
+                new ItemElement(BuiltInRegistries.ITEM.getValue(fluid.getBucket()), false),
                 new TextElement(getFluidName(fluid))
         );
     }
@@ -83,7 +83,7 @@ public final class FluidPredicateHelper {
 
     private static Component getFluidName(Fluid fluid) {
         if (fluid instanceof FlowingFluid flowable) {
-            return Component.translatable(BuiltInRegistries.FLUID.getKey(flowable.getSource()).toLanguageKey("fluid"));
+            return Component.translatable(BuiltInRegistries.FLUID.getKey(flowable.getSource().getType()).toLanguageKey("fluid"));
         }
         else {
             return Component.translatable(BuiltInRegistries.FLUID.getKey(fluid).toLanguageKey("fluid"));

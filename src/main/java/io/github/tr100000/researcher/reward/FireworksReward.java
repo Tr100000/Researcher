@@ -98,7 +98,7 @@ public record FireworksReward(int amount, boolean ownedByPlayer) implements Rese
     private IntList getRandomFireworkColors(int count, RandomSource random) {
         IntList results = new IntArrayList(count);
         for (int i = 0; i < count; i++) {
-            results.add(Util.getRandom(DyeColor.VALUES, random).getFireworkColor());
+            results.add(FireworkExplosion.defaultFireworkTint(Util.getRandom(DyeColor.VALUES, random)));
         }
         return results;
     }

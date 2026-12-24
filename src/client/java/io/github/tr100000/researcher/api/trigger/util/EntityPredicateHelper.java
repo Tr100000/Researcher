@@ -49,11 +49,9 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.HangingEntityItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.MinecartItem;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import org.jetbrains.annotations.ApiStatus;
@@ -556,18 +554,15 @@ public final class EntityPredicateHelper {
 
         BuiltInRegistries.ENTITY_TYPE.forEach(entityType -> {
             if (!ENTITY_TYPE_ICONS.containsKey(entityType)) {
-                Researcher.LOGGER.warn("{} doesn't have a registered item", Util.getRegisteredName(BuiltInRegistries.ENTITY_TYPE, entityType));
+                Researcher.LOGGER.warn("{} doesn't have a registered icon", Util.getRegisteredName(BuiltInRegistries.ENTITY_TYPE, entityType));
             }
         });
     }
 
     @ApiStatus.Internal
     public static void onItemRegistered(Item item) {
-        switch (item) {
-            case BoatItem boatItem -> registerItemForEntityType(boatItem.entityType, item);
-            case MinecartItem minecartItem -> registerItemForEntityType(minecartItem.type, item);
-            case HangingEntityItem hangingEntityItem -> registerItemForEntityType(hangingEntityItem.type, item);
-            default -> {}
+        if (item instanceof HangingEntityItem hangingEntityItem) {
+            registerItemForEntityType(hangingEntityItem.type, item);
         }
     }
 
@@ -616,6 +611,7 @@ public final class EntityPredicateHelper {
         registerItemForEntityType(EntityTypes.SPLASH_POTION, Items.SPLASH_POTION);
         registerItemForEntityType(EntityTypes.LINGERING_POTION, Items.LINGERING_POTION);
         registerItemForEntityType(EntityTypes.SNOWBALL, Items.SNOWBALL);
+        registerItemForEntityType(EntityTypes.ICE_BALL, Items.ICE_BALL);
         registerItemForEntityType(EntityTypes.TNT, Items.TNT);
         registerItemForEntityType(EntityTypes.TRIDENT, Items.TRIDENT);
         registerItemForEntityType(EntityTypes.WIND_CHARGE, Items.WIND_CHARGE);

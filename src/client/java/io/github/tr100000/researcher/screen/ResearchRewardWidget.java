@@ -50,10 +50,10 @@ public class ResearchRewardWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(final GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    protected void extractWidgetRenderState(final GuiGraphicsExtractor graphics) {
         IconRenderers.draw(icon, graphics, getX(), getY());
-        if (!tooltip.isEmpty() && isHovered() && graphics.containsPointInScissor(mouseX, mouseY)) {
-            GuiHelper.tooltip(graphics, client.font, tooltip,  mouseX, mouseY, DefaultTooltipPositioner.INSTANCE);
+        if (!tooltip.isEmpty() && isHovered() && graphics.containsPointInScissor(graphics.mouseX(), graphics.mouseY())) {
+            GuiHelper.tooltip(graphics, client.font, tooltip, graphics.mouseX(), graphics.mouseY(), DefaultTooltipPositioner.INSTANCE);
             if (isError) graphics.requestCursor(CursorTypes.NOT_ALLOWED);
         }
     }

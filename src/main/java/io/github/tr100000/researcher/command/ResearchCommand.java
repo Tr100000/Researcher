@@ -2,24 +2,24 @@ package io.github.tr100000.researcher.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.Message;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
-import com.mojang.brigadier.suggestion.SuggestionProvider;
 import io.github.tr100000.researcher.Research;
 import io.github.tr100000.researcher.ResearchManager;
 import io.github.tr100000.researcher.Researcher;
+import io.github.tr100000.trutils.api.commands.TrUtilsPermissionPredicates;
 import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.Commands.CommandSelection;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.IdentifierArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import org.jetbrains.annotations.ApiStatus;
 
 import java.util.Collection;
 import java.util.HashSet;
@@ -28,39 +28,34 @@ import java.util.Set;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
 
+@ApiStatus.Internal
 public final class ResearchCommand {
     private ResearchCommand() {}
 
     private static final DynamicCommandExceptionType EXCEPTION = new DynamicCommandExceptionType(Message.class::cast);
-    public static final SuggestionProvider<CommandSourceStack> SUGGESTION_PROVIDER = (context, builder)
-            -> SharedSuggestionProvider.suggestResource(context.getSource().getServer().researcher$getServerManager().listAllIds(), builder);
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext registryAccess, CommandSelection environment) {
         dispatcher.register(literal(ResearchManager.PATH)
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(literal("grant")
                         .then(argument("targets", EntityArgument.players())
                                 .then(literal("only")
-                                        .then(argument("research", IdentifierArgument.id())
-                                                .suggests(SUGGESTION_PROVIDER)
+                                        .then(argument("research", ResearchArgument.research())
                                                 .executes(context -> execute(context, Operation.GRANT, Selection.ONLY))
                                         )
                                 )
                                 .then(literal("from")
-                                        .then(argument("research", IdentifierArgument.id())
-                                                .suggests(SUGGESTION_PROVIDER)
+                                        .then(argument("research", ResearchArgument.research())
                                                 .executes(context -> execute(context, Operation.GRANT, Selection.FROM))
                                         )
                                 )
                                 .then(literal("until")
-                                        .then(argument("research", IdentifierArgument.id())
-                                                .suggests(SUGGESTION_PROVIDER)
+                                        .then(argument("research", ResearchArgument.research())
                                                 .executes(context -> execute(context, Operation.GRANT, Selection.UNTIL))
                                         )
                                 )
                                 .then(literal("through")
-                                        .then(argument("research", IdentifierArgument.id())
-                                                .suggests(SUGGESTION_PROVIDER)
+                                        .then(argument("research", ResearchArgument.research())
                                                 .executes(context -> execute(context, Operation.GRANT, Selection.THROUGH))
                                         )
                                 )
@@ -72,26 +67,22 @@ public final class ResearchCommand {
                 .then(literal("revoke")
                         .then(argument("targets", EntityArgument.players())
                                 .then(literal("only")
-                                        .then(argument("research", IdentifierArgument.id())
-                                                .suggests(SUGGESTION_PROVIDER)
+                                        .then(argument("research", ResearchArgument.research())
                                                 .executes(context -> execute(context, Operation.REVOKE, Selection.ONLY))
                                         )
                                 )
                                 .then(literal("from")
-                                        .then(argument("research", IdentifierArgument.id())
-                                                .suggests(SUGGESTION_PROVIDER)
+                                        .then(argument("research", ResearchArgument.research())
                                                 .executes(context -> execute(context, Operation.REVOKE, Selection.FROM))
                                         )
                                 )
                                 .then(literal("until")
-                                        .then(argument("research", IdentifierArgument.id())
-                                                .suggests(SUGGESTION_PROVIDER)
+                                        .then(argument("research", ResearchArgument.research())
                                                 .executes(context -> execute(context, Operation.REVOKE, Selection.UNTIL))
                                         )
                                 )
                                 .then(literal("through")
-                                        .then(argument("research", IdentifierArgument.id())
-                                                .suggests(SUGGESTION_PROVIDER)
+                                        .then(argument("research", ResearchArgument.research())
                                                 .executes(context -> execute(context, Operation.REVOKE, Selection.THROUGH))
                                         )
                                 )
@@ -102,32 +93,28 @@ public final class ResearchCommand {
                 )
                 .then(literal("increment")
                         .then(argument("targets", EntityArgument.players())
-                                .then(argument("research", IdentifierArgument.id())
-                                        .suggests(SUGGESTION_PROVIDER)
-                                        .then(argument("count", IntegerArgumentType.integer())
+                                .then(argument("research", ResearchArgument.research())
+                                        .then(argument("count", IntegerArgument.integer())
                                             .executes(ResearchCommand::increment)
                                         )
                                 )
                         )
                 )
                 .then(literal("list")
-                        .requires(CommandSourceStack::isPlayer)
+                        .requires(TrUtilsPermissionPredicates.isPlayer())
                         .executes(context -> execute(context, Operation.LIST, Selection.EVERYTHING))
                         .then(literal("from")
-                                .then(argument("research", IdentifierArgument.id())
-                                        .suggests(SUGGESTION_PROVIDER)
+                                .then(argument("research", ResearchArgument.research())
                                         .executes(context -> execute(context, Operation.LIST, Selection.FROM))
                                 )
                         )
                         .then(literal("until")
-                                .then(argument("research", IdentifierArgument.id())
-                                        .suggests(SUGGESTION_PROVIDER)
+                                .then(argument("research", ResearchArgument.research())
                                         .executes(context -> execute(context, Operation.LIST, Selection.UNTIL))
                                 )
                         )
                         .then(literal("through")
-                                .then(argument("research", IdentifierArgument.id())
-                                        .suggests(SUGGESTION_PROVIDER)
+                                .then(argument("research", ResearchArgument.research())
                                         .executes(context -> execute(context, Operation.LIST, Selection.THROUGH))
                                 )
                         )
@@ -232,7 +219,7 @@ public final class ResearchCommand {
         ResearchManager researchManager = context.getSource().getServer().researcher$getServerManager();
         Research research = researchManager.get(IdentifierArgument.getId(context, "research"));
         if (research != null) {
-            int count = IntegerArgumentType.getInteger(context, "count");
+            int count = IntegerArgument.getInteger(context, "count");
             Collection<ServerPlayer> targets = EntityArgument.getPlayers(context, "targets");
             targets.forEach(player -> player.researcher$getPlayerTracker().incrementCriterion(research, count));
             return 0;
@@ -250,8 +237,7 @@ public final class ResearchCommand {
                 return researchManager.getRootNodes();
             }
             default -> {
-                Identifier id = IdentifierArgument.getId(context, "research");
-                Research research = researchManager.get(id);
+                Research research = ResearchArgument.getResearch(context, "research");
                 Set<Research> nodes = new HashSet<>();
                 if (selection.before) {
                     nodes.addAll(researchManager.allPredecessorsOf(research));

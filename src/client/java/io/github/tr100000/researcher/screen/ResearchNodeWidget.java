@@ -42,7 +42,7 @@ public class ResearchNodeWidget extends AbstractButton {
     }
 
     @Override
-    public void extractContents(final GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    public void extractContents(final GuiGraphicsExtractor graphics) {
         ResearchProgress progress = screen.researchManager.getProgress(research);
         boolean showProgressBar = !progress.isFinished() && progress.getCount() > 0;
         graphics.fill(getX(), getY(), getX() + getWidth(), getY() + getHeight(), getFillColor(progress));
@@ -52,17 +52,17 @@ public class ResearchNodeWidget extends AbstractButton {
         if (iconSize % 2 == 1) iconSize++;
         int iconOffsetX = (getWidth() - iconSize) / 2;
         int iconOffsetY = (getHeight() - iconSize) / 2 - (showProgressBar ? 1 : 0);
-        IconRenderers.drawWithSize(research.display(), graphics, getX() + iconOffsetX, getY() + iconOffsetY, iconSize, delta);
+        IconRenderers.drawWithSize(research.display(), graphics, getX() + iconOffsetX, getY() + iconOffsetY, iconSize, graphics.deltaTracker().getGameTimeDeltaTicks());
         if (showProgressBar) {
             graphics.fill(getX(), getY() + getHeight() - 2, getX() + getWidth(), getY() + getHeight(), FILL_PROGRESS_BACKGROUND);
             graphics.fill(getX(), getY() + getHeight() - 2, getX() + progress.getScaledProgress(research.trigger().count(), getWidth()), getY() + getHeight(), FILL_PROGRESS_BAR);
         }
 
-        double actualMouseX = parentView.offsetToScreenX(mouseX);
-        double actualMouseY = parentView.offsetToScreenY(mouseY);
-        if (graphics.containsPointInScissor((int)actualMouseX, (int)actualMouseY) && isMouseOver(mouseX, mouseY)) {
+        double actualMouseX = parentView.offsetToScreenX(graphics.mouseX());
+        double actualMouseY = parentView.offsetToScreenY(graphics.mouseY());
+        if (graphics.containsPointInScissor((int)actualMouseX, (int)actualMouseY) && isMouseOver(graphics.mouseX(), graphics.mouseY())) {
             GuiHelper.slotHighlight(graphics, this);
-            GuiHelper.tooltip(graphics, client.font, tooltipWrapper.getOrCreate(research), mouseX, mouseY, tooltipPositioner);
+            GuiHelper.tooltip(graphics, client.font, tooltipWrapper.getOrCreate(research), graphics.mouseX(), graphics.mouseY(), tooltipPositioner);
             graphics.requestCursor(CursorTypes.POINTING_HAND);
         }
     }

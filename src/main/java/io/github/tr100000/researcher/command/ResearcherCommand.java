@@ -8,9 +8,11 @@ import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import org.jetbrains.annotations.ApiStatus;
 
 import static net.minecraft.commands.Commands.literal;
 
+@ApiStatus.Internal
 public final class ResearcherCommand {
     private ResearcherCommand() {}
 

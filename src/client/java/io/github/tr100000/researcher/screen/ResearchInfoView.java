@@ -121,7 +121,7 @@ public class ResearchInfoView extends AbstractResearchView {
     }
 
     @Override
-    public void extractView(final GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    public void extractView(final GuiGraphicsExtractor graphics) {
         if (currentDisplay == null || ResearchScreen.selected == null || researchTracker == null) return;
 
         graphics.fill(0, 0, width, height, BACKGROUND_COLOR);
@@ -129,13 +129,13 @@ public class ResearchInfoView extends AbstractResearchView {
 
         graphics.pose().translate(getOffsetX(), getOffsetY());
 
-        int newMouseX = (int)toOffsetX(mouseX);
-        int newMouseY = (int)toOffsetY(mouseY);
+        int newMouseX = (int)toOffsetX(graphics.mouseX());
+        int newMouseY = (int)toOffsetY(graphics.mouseY());
 
         ResearchProgress progress = researchTracker.getProgress(ResearchScreen.selected);
         graphics.text(client.font, researchTracker.getTitleWithStatus(ResearchScreen.selected), 8, 8, CommonColors.WHITE);
-        extractCriterion(currentDisplay, ResearchScreen.selected.trigger(), progress, graphics, newMouseX, newMouseY, 12, 20, delta);
-        super.extractView(graphics, newMouseX, newMouseY, delta);
+        extractCriterion(currentDisplay, ResearchScreen.selected.trigger(), progress, graphics, newMouseX, newMouseY, 12, 20, graphics.deltaTracker().getRealtimeDeltaTicks());
+        super.extractView(graphics);
     }
 
     @Override

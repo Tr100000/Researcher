@@ -81,18 +81,18 @@ public abstract class AbstractResearchView extends AbstractView implements Scrol
     }
 
     @Override
-    public void extractRenderState(final GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(final GuiGraphicsExtractor graphics) {
         graphics.pose().pushMatrix();
         if (scissorRect != null)
             graphics.enableScissor(scissorRect.left(), scissorRect.top(), scissorRect.right(), scissorRect.bottom());
-        extractView(graphics, mouseX, mouseY, delta);
+        extractView(graphics);
         if (scissorRect != null)
             graphics.disableScissor();
         graphics.pose().popMatrix();
     }
 
-    public void extractView(final GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractView(final GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
     }
 
     public abstract ScreenRectangle getContentsRect();

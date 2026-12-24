@@ -4,9 +4,10 @@ import io.github.tr100000.trutils.api.gui.IconRenderers;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.components.toasts.ToastManager;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
@@ -43,7 +44,7 @@ public class ResearchToast implements Toast {
 
     @Override
     public void extractRenderState(final GuiGraphicsExtractor graphics, final Font font, final long fullyVisibleForMs) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, TEXTURE, 0, 0, width(), height());
+        graphics.blitSprite(GuiPipeline.TEXTURED, TEXTURE, 0, 0, width(), height());
 
         Minecraft client = Minecraft.getInstance();
         if (client.getConnection() == null) return;
@@ -56,10 +57,10 @@ public class ResearchToast implements Toast {
         else {
             // I copied this code from AdvancementToast, and I have no idea what it does
             if (fullyVisibleForMs < 1500L) {
-                int color = CommonColors.YELLOW | Mth.floor(Mth.clamp((1500L - fullyVisibleForMs) / 300.0F, 0.0F, 1.0F) * 255.0F) << 24 | 67108864;
+                int color = CommonColors.YELLOW | Mth.floor(Math.clamp((1500L - fullyVisibleForMs) / 300.0F, 0.0F, 1.0F) * 255.0F) << 24 | 67108864;
                 graphics.text(font, TOAST_TEXT, 30, 11, color, false);
             } else {
-                int color = 16777215 | Mth.floor(Mth.clamp((fullyVisibleForMs - 1500L) / 300.0F, 0.0F, 1.0F) * 252.0F) << 24 | 67108864;
+                int color = 16777215 | Mth.floor(Math.clamp((fullyVisibleForMs - 1500L) / 300.0F, 0.0F, 1.0F) * 252.0F) << 24 | 67108864;
                 int y = this.height() / 2 - list.size() * 9 / 2;
 
                 for (FormattedCharSequence orderedText : list) {
@@ -73,7 +74,7 @@ public class ResearchToast implements Toast {
     }
 
     @Override
-    public @Nullable SoundEvent getSoundEvent() {
+    public @Nullable Holder<SoundEvent> getSoundEvent() {
         return ResearcherClient.RESEARCH_FINISHED_SOUND;
     }
 }

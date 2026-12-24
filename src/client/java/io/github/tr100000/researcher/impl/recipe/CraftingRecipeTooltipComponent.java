@@ -8,7 +8,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -83,7 +83,7 @@ public class CraftingRecipeTooltipComponent extends ExtendedTooltipComponent {
 
     @Override
     public void extractImage(Font font, int x, int y, int width, int height, final GuiGraphicsExtractor graphics) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, x, y + 10, 0, 0, width, height, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BACKGROUND, x, y + 10, 0, 0, width, height, 256, 256);
 
         final long currentTick = System.currentTimeMillis() / 1000;
 

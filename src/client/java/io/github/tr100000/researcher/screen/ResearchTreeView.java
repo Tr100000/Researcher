@@ -11,6 +11,7 @@ import io.github.tr100000.researcher.Researcher;
 import io.github.tr100000.researcher.config.ResearcherClientConfig;
 import io.github.tr100000.researcher.config.ResearcherConfigs;
 import io.github.tr100000.researcher.graph.GraphLayout;
+import io.github.tr100000.trutils.api.gui.GuiHelper;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.fabricmc.loader.api.FabricLoader;
@@ -18,14 +19,13 @@ import net.minecraft.advancements.predicates.MinMaxBounds;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Map;
 
 public class ResearchTreeView extends ResearchNodeContainingView {
-    private static final float[] ZOOM_LEVELS = new float[] {
+    private static final float[] ZOOM_LEVELS = {
             1.0f, 0.84f, 0.71f, 0.59f, 0.5f
     };
 
@@ -175,15 +175,15 @@ public class ResearchTreeView extends ResearchNodeContainingView {
     }
 
     @Override
-    public void extractRenderState(final GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(final GuiGraphicsExtractor graphics) {
         graphics.pose().pushMatrix();
         assert scissorRect != null;
         graphics.enableScissor(scissorRect.left(), scissorRect.top(), scissorRect.right(), scissorRect.bottom());
         graphics.pose().translate(getOffsetX(), getOffsetY());
         graphics.pose().scale(scale);
 
-        int newMouseX = (int)toOffsetX(mouseX);
-        int newMouseY = (int)toOffsetY(mouseY);
+        int newMouseX = (int)toOffsetX(graphics.mouseX());
+        int newMouseY = (int)toOffsetY(graphics.mouseY());
 
         ResearchNodeWidget hovered = highlightLocked != null ? highlightLocked : getCurrentHovered(graphics, newMouseX, newMouseY);
         extractConnections(graphics, hovered);
@@ -191,7 +191,7 @@ public class ResearchTreeView extends ResearchNodeContainingView {
             highlightConnected(graphics, hovered);
         }
 
-        super.extractView(graphics, newMouseX, newMouseY, delta);
+        GuiHelper.fakeMousePos(graphics, newMouseX, newMouseY, super::extractView);
 
         graphics.disableScissor();
         graphics.pose().popMatrix();
@@ -306,8 +306,8 @@ public class ResearchTreeView extends ResearchNodeContainingView {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
-        offsetX += horizontalAmount * 16.0 * ResearcherConfigs.client.researchTreeScrollSensitivity.get();
-        offsetY += verticalAmount * 16.0 * ResearcherConfigs.client.researchTreeScrollSensitivity.get();
+        offsetX -= horizontalAmount * 10 * ResearcherConfigs.client.researchTreeScrollSensitivity.get();
+        offsetY += verticalAmount * 10 * ResearcherConfigs.client.researchTreeScrollSensitivity.get();
         enforceScrollBounds();
         return true;
     }
@@ -362,7 +362,7 @@ public class ResearchTreeView extends ResearchNodeContainingView {
 
     private void setZoomLevel(int zoomLevel) {
         int oldZoomLevel = this.zoomLevel;
-        this.zoomLevel = Mth.clamp(zoomLevel, 0, ZOOM_LEVELS.length - 1);
+        this.zoomLevel = Math.clamp(zoomLevel, 0, ZOOM_LEVELS.length - 1);
         if (oldZoomLevel != this.zoomLevel) {
             scale = ZOOM_LEVELS[zoomLevel];
             onResize();

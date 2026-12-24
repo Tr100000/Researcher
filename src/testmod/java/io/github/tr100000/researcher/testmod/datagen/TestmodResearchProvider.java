@@ -53,7 +53,7 @@ public class TestmodResearchProvider extends ResearchProvider {
         HolderGetter<DamageType> damageTypeLookup = registryLookup.lookupOrThrow(Registries.DAMAGE_TYPE);
 
         Identifier blastFurnace = new ResearchBuilder(id("blast_furnace"))
-                .title(Component.literal("Blast Furnace"))
+                .title(Component.literal("Blast Furnace this is a really long name to test the gui"))
                 .display(Items.BLAST_FURNACE)
                 .recipeUnlocks(
                         Identifier.withDefaultNamespace("blast_furnace"),

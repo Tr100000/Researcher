@@ -3,6 +3,7 @@ package io.github.tr100000.researcher.screen;
 import com.google.common.base.Predicates;
 import io.github.tr100000.researcher.Research;
 import io.github.tr100000.researcher.config.ResearcherConfigs;
+import io.github.tr100000.trutils.api.gui.GuiHelper;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.advancements.predicates.MinMaxBounds;
@@ -118,21 +119,21 @@ public class ResearchListView extends ResearchNodeContainingView {
     }
 
     @Override
-    public void extractView(final GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    public void extractView(final GuiGraphicsExtractor graphics) {
         graphics.fill(0, getY() - 1, getWidth(), parent.height, BACKGROUND_COLOR);
         graphics.outline(0, getY() - 1, getWidth(), parent.height, BORDER_COLOR);
 
         graphics.pose().translate(getOffsetX(), getOffsetY());
 
-        int newMouseX = (int)toOffsetX(mouseX);
-        int newMouseY = (int)toOffsetY(mouseY);
+        int newMouseX = (int)toOffsetX(graphics.mouseX());
+        int newMouseY = (int)toOffsetY(graphics.mouseY());
 
-        super.extractView(graphics, newMouseX, newMouseY, delta);
+        GuiHelper.fakeMousePos(graphics, newMouseX, newMouseY, super::extractView);
     }
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
-        offsetY += verticalAmount * ResearcherConfigs.client.researchTreeScrollSensitivity.get();
+        offsetY += verticalAmount * 10 * ResearcherConfigs.client.researchTreeScrollSensitivity.get();
         offsetY = Math.clamp(offsetY, scrollBounds.min().orElse(0), scrollBounds.max().orElse(0));
         return true;
     }

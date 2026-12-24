@@ -25,7 +25,7 @@ public class BlockBrokenTriggerHandler implements TriggerHandler<BlockBrokenTrig
     public TriggerDisplayElement prepare(ResearchCriterion<BlockBrokenTrigger.Conditions> criterion) {
         IndentedTextHolder textHolder = new IndentedTextHolder();
 
-        PredicateHelper.optionalTooltip(criterion.conditions().state(), PredicateHelper::stateTooltip, BLOCK_CONDITIONS_HEADER)
+        PredicateHelper.optionalTooltip(criterion.conditions().state(), s -> !s.properties().isEmpty(), PredicateHelper::stateTooltip, BLOCK_CONDITIONS_HEADER)
                 .ifPresent(textHolder::accept);
         PredicateHelper.optionalTooltip(criterion.conditions().player(), EntityPredicateHelper::tooltip, PLAYER_CONDITIONS_HEADER)
                 .ifPresent(textHolder::accept);

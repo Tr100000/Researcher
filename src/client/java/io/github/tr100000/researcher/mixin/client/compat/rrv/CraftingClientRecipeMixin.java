@@ -9,10 +9,10 @@ import io.github.tr100000.researcher.Research;
 import io.github.tr100000.trutils.api.gui.GuiHelper;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.multiplayer.ClientPacketListener;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
@@ -45,7 +45,7 @@ public abstract class CraftingClientRecipeMixin implements ReliableClientRecipe 
             final int texHeight = 16;
             final int x = 61;
             final int y = (getType().getDisplayHeight() - texHeight) / 2 - 1;
-            context.guiGraphics().blit(RenderPipelines.GUI_TEXTURED, ERROR_TEXTURE, x, y, 0, 0, texWidth, texHeight, texWidth, texHeight);
+            context.guiGraphics().blit(GuiPipeline.TEXTURED, ERROR_TEXTURE, x, y, 0, 0, texWidth, texHeight, texWidth, texHeight);
 
             if (GuiHelper.isMouseTouching(x, y, texWidth, texHeight, context.mouseX(), context.mouseY()))
                 GuiHelper.tooltip(context.guiGraphics(), Minecraft.getInstance().font, computeTooltipIfAbsent(tracker), context.recipePosition().left() + context.mouseX(), context.recipePosition().top() + context.mouseY(), DefaultTooltipPositioner.INSTANCE);

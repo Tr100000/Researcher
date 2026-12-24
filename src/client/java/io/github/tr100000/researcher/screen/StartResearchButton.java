@@ -65,7 +65,7 @@ public class StartResearchButton extends AbstractButton {
     }
 
     @Override
-    protected void extractContents(final GuiGraphicsExtractor graphics, int mouseX, int mouseY, float deltaTicks) {
+    protected void extractContents(final GuiGraphicsExtractor graphics) {
         extractDefaultLabel(graphics.textRenderer());
     }
 

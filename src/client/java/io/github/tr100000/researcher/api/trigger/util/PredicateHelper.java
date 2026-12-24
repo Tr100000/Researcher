@@ -41,6 +41,10 @@ public final class PredicateHelper {
         return optional.flatMap(value -> tooltip(value, tooltipProvider, headerText));
     }
 
+    public static <T> Optional<List<MutableComponent>> optionalTooltip(T obj, Predicate<T> predicate, BiConsumer<T, IndentedTextHolder> tooltipProvider, @Nullable Component headerText) {
+        return predicate.test(obj) ? tooltip(obj, tooltipProvider, headerText) : Optional.empty();
+    }
+
     public static <T> Optional<List<MutableComponent>> tooltip(T value, BiConsumer<T, IndentedTextHolder> tooltipProvider, @Nullable Component headerText) {
         IndentedTextHolder textHolder = new IndentedTextHolder();
         if (headerText != null) {

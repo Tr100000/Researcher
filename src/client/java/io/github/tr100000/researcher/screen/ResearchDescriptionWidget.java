@@ -23,7 +23,7 @@ public class ResearchDescriptionWidget extends AbstractWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(final GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    public void extractWidgetRenderState(final GuiGraphicsExtractor graphics) {
         if (getMessage().getString().isBlank()) return;
 
         for (int i = 0; i < wrappedText.size(); i++) {

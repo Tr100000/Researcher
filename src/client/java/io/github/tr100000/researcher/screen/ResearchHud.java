@@ -7,7 +7,6 @@ import io.github.tr100000.researcher.ResearchProgress;
 import io.github.tr100000.researcher.config.ResearcherConfigs;
 import io.github.tr100000.trutils.api.gui.GuiHelper;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.ChatScreen;
@@ -27,13 +26,13 @@ public final class ResearchHud {
     private static final int BACKGROUND_COLOR = 0xFF202020;
     private static final int BORDER_COLOR = 0xFF000000;
     private static final int BORDER_COLOR_HOVERED = 0xFFFF0000;
-    private static final int PROGRESS_BACKGROUND_COLOR = 0xFF707070;
-    private static final int PROGRESS_FILL_COLOR = 0xFF28C900;
+    private static final int PROGRESS_BACKGROUND_COLOR = 0xFF404040;
+    private static final int PROGRESS_FILL_COLOR = 0xFF23F502;
 
-    public static void render(final GuiGraphicsExtractor graphics, DeltaTracker tickCounter) {
+    public static void render(final GuiGraphicsExtractor graphics) {
         if (client.level == null || client.player == null || !ResearcherConfigs.client.researchHud.get()) return;
         if (client.debugEntries.isOverlayVisible()) return; // Don't show when F3 is open
-        if (client.gui.screen() instanceof ResearchScreen) return; // Don't show with research screen open (it doesn't render properly)
+        if (client.gui.screen() instanceof ResearchScreen) return; // Don't show with research screen open
         if (client.getConnection() == null) return;
 
         ClientResearchTracker researchTracker = client.getConnection().researcher$getClientTracker();

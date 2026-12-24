@@ -26,6 +26,4 @@ accessible field net/minecraft/server/PlayerAdvancements player Lnet/minecraft/s
 accessible field net/minecraft/advancements/predicates/entity/EntityPredicate parts Ljava/util/Map;
 accessible field net/minecraft/core/component/DataComponentExactPredicate expectedComponents Ljava/util/List;
 accessible field net/minecraft/core/component/predicates/EnchantmentsPredicate enchantments Ljava/util/List;
-accessible field net/minecraft/world/item/BoatItem entityType Lnet/minecraft/world/entity/EntityType;
-accessible field net/minecraft/world/item/MinecartItem type Lnet/minecraft/world/entity/EntityType;
 accessible field net/minecraft/world/item/HangingEntityItem type Lnet/minecraft/world/entity/EntityType;

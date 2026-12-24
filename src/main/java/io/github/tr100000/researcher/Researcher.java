@@ -1,6 +1,7 @@
 package io.github.tr100000.researcher;
 
 import com.google.gson.Gson;
+import io.github.tr100000.researcher.command.ResearchArgument;
 import io.github.tr100000.researcher.command.ResearchCommand;
 import io.github.tr100000.researcher.command.ResearcherCommand;
 import io.github.tr100000.researcher.config.ResearcherConfigs;
@@ -35,6 +36,7 @@ public class Researcher implements ModInitializer {
         ResearcherRewardTypes.register();
         ResearcherCriteriaTriggers.register();
 
+        ResearchArgument.register();
         CommandRegistrationCallback.EVENT.register(ResearcherCommand::register);
         CommandRegistrationCallback.EVENT.register(ResearchCommand::register);
 

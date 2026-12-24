@@ -9,8 +9,8 @@
     "compat.jei.RecipesGuiAccessor"
   ],
   "mixins": [
-    "BuiltInRegistriesMixin",
     "ItemsMixin",
+    "bootstrap.MinecraftMixin",
     "compat.jei.CraftingRecipeCategoryMixin",
     "compat.jei.JeiStarterMixin",
     "compat.jei.RecipeManagerInternalMixin",
